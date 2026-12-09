@@ -5,5 +5,15 @@ resource "azurerm_log_analytics_linked_service" "log_analytics_linked_services" 
   workspace_id        = each.value.workspace_id
   read_access_id      = each.value.read_access_id
   write_access_id     = each.value.write_access_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

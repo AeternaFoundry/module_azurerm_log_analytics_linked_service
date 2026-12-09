@@ -7,6 +7,11 @@ Required:
 Optional:
     - read_access_id
     - write_access_id
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -14,6 +19,12 @@ EOT
     workspace_id        = string
     read_access_id      = optional(string)
     write_access_id     = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
